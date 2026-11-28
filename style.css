@@ -1,0 +1,131 @@
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 19px;
+    color: #dbeafe;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    color: #1e3a8a;
+    font-size: 28px;
+    border-bottom: 3px solid #3b82f6;
+    padding-bottom: 12px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #1e293b;
+    font-size: 21px;
+}
+
+article {
+    background-color: #f8fafc;
+    border-left: 4px solid #2563eb;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+article:hover {
+    transform: translateY(-3px);
+}
+
+#skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+#skills li {
+    background-color: #dbeafe;
+    color: #1e40af;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
