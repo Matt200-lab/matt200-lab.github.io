@@ -372,6 +372,42 @@ footer p {
         font-size: 12px;
     }
 
+   
+/* CONTACT AND PROFESSIONAL CONNECTIONS */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#contact .email-btn {
+    background: #10243e;
+}
+
+#contact .linkedin-btn {
+    background: #0077b5;
+}
+
+#contact .github-btn {
+    background: #24292e;
+}
+
+#contact .contact-links a {
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+#contact .contact-links a:hover {
+    opacity: 0.8;
+}
+
+
     .artifact {
         padding: 15px;
     }
