@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Matthieu Kabemba's professional Business Analytics portfolio, featuring predictive modeling, machine learning, and supply chain analytics.">
     <title>Matthieu Kabemba | Analytics Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -50,7 +51,7 @@
                 Throughout my academic journey, I have developed
                 practical skills in Python, SQL, Excel, Tableau,
                 data visualization, and machine learning. My
-                current capstone project focuses on using
+                capstone project focuses on using
                 historical grocery purchasing data to predict
                 customer reordering behavior and support demand
                 planning in the retail industry.
@@ -67,67 +68,370 @@
         </section>
 
         <section id="capstone">
-            <h2>Capstone Project</h2>
+            <h2>Capstone Story</h2>
 
-            <h3>Predictive Analytics for Grocery Product
+            <h3>
+                Predictive Analytics for Grocery Product
                 Reordering and Demand Planning Using Instacart Data
             </h3>
 
-            <p><strong>Status:</strong> In Progress</p>
+            <p class="status">
+                <strong>Project Status:</strong> Completed
+            </p>
 
-            <h3>Business Problem</h3>
+            <div class="metrics">
+                <div class="metric-card">
+                    <h3>32.43M</h3>
+                    <p>Historical Purchase Records</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>206,209</h3>
+                    <p>Unique Customers</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>86.62%</h3>
+                    <p>XGBoost Test Accuracy</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>41.13%</h3>
+                    <p>Demand Estimation MAE Reduction</p>
+                </div>
+            </div>
+
+            <h3>1. Business Problem</h3>
+
             <p>
                 Grocery retailers face uncertainty in customer
                 demand, which can contribute to stockouts,
-                excess inventory, and product waste.
-                This project investigates how historical purchasing
-                behavior can support product reorder predictions.
+                excess inventory, product waste, and increased
+                operational costs. This project investigates
+                how historical purchasing behavior and machine
+                learning can support product reorder predictions
+                and improve grocery demand planning.
             </p>
 
-            <h3>Data Journey</h3>
+            <h3>2. Data Journey</h3>
+
             <p>
-                Data exploration, cleaning, integration,
-                and feature engineering are currently underway.
+                This project utilized six datasets from the
+                Instacart Online Grocery Shopping 2017 dataset,
+                covering approximately 3.42 million orders,
+                206,209 customers, and 49,688 products.
             </p>
 
-            <h3>Analytical Solution</h3>
             <p>
-                Predictive modeling and model evaluation
-                will be documented as the project progresses.
+                Using Python and Google Colab, I performed data
+                cleaning, validation, memory optimization,
+                relational data integration, exploratory data
+                analysis, and feature engineering. The resulting
+                historical dataset contained approximately
+                32.43 million product purchase records.
             </p>
 
-            <h3>Business Impact</h3>
             <p>
-                Business recommendations will be developed
-                based on the analytical findings.
+                Major analytical challenges included managing
+                large datasets, handling missing values, and
+                addressing class imbalance. Only 9.78% of
+                customer-product observations in the modeling
+                dataset represented actual next-order reorders.
+            </p>
+
+            <h4>Key Exploratory Findings</h4>
+
+            <ul>
+                <li>
+                    Approximately 58.97% of historical product
+                    purchases were repeat purchases.
+                </li>
+                <li>
+                    Dairy and eggs had the highest historical
+                    reorder rate, at approximately 67%.
+                </li>
+                <li>
+                    Produce generated approximately 6.16 million
+                    historical reorders.
+                </li>
+                <li>
+                    Customer ordering activity peaked at 10 AM.
+                </li>
+                <li>
+                    The median interval between customer
+                    orders was seven days.
+                </li>
+            </ul>
+
+            <h3>3. Analytical Solution</h3>
+
+            <p>
+                I developed and compared three machine learning
+                classification models: Logistic Regression,
+                Random Forest, and XGBoost.
+            </p>
+
+            <p>
+                Purchase frequency, purchase recency, purchase
+                count, and total historical orders were used
+                as predictive features.
+            </p>
+
+            <h4>Validation Model Performance</h4>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Logistic Regression</td>
+                            <td>88.16%</td>
+                            <td>39.47%</td>
+                            <td>40.08%</td>
+                            <td>39.77%</td>
+                        </tr>
+
+                        <tr>
+                            <td>Random Forest</td>
+                            <td>86.48%</td>
+                            <td>36.02%</td>
+                            <td>49.79%</td>
+                            <td>41.80%</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>XGBoost</strong></td>
+                            <td>86.55%</td>
+                            <td>36.18%</td>
+                            <td>49.64%</td>
+                            <td><strong>41.85%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                XGBoost was selected because it achieved the
+                highest validation F1-score, although Random
+                Forest performed almost equally well.
+                F1-score was particularly important because
+                of the imbalanced target variable.
+            </p>
+
+            <h4>Final XGBoost Test Results</h4>
+
+            <ul>
+                <li>Accuracy: 86.62%</li>
+                <li>Precision: 36.23%</li>
+                <li>Recall: 49.72%</li>
+                <li>F1-score: 41.92%</li>
+            </ul>
+
+            <p>
+                Feature importance analysis revealed that
+                purchase frequency and purchase recency
+                collectively accounted for 81.02% of relative
+                model feature importance.
+            </p>
+
+            <p>
+                Predicted customer-product reorder probabilities
+                were subsequently aggregated at the product
+                level to estimate expected reorder demand.
+            </p>
+
+            <h3>4. Business Impact</h3>
+
+            <p>
+                Compared with a statistical baseline, the
+                XGBoost model reduced product-level demand
+                estimation Mean Absolute Error (MAE) by 41.13%
+                and Root Mean Squared Error (RMSE) by 61.94%.
+            </p>
+
+            <p>
+                These results demonstrate the potential value
+                of incorporating machine learning into grocery
+                demand planning and inventory management.
+            </p>
+
+            <h4>Business Recommendations</h4>
+
+            <ul>
+                <li>
+                    Prioritize inventory replenishment for
+                    frequently reordered products.
+                </li>
+                <li>
+                    Incorporate customer purchase frequency
+                    and recency into demand planning.
+                </li>
+                <li>
+                    Align staffing and replenishment activities
+                    with peak ordering periods.
+                </li>
+                <li>
+                    Monitor high-demand products separately
+                    to address potential demand underestimation.
+                </li>
+                <li>
+                    Integrate predicted reorder probabilities
+                    into inventory planning processes.
+                </li>
+            </ul>
+
+            <h4>Limitations and Future Improvements</h4>
+
+            <p>
+                Although the model improved demand estimation
+                relative to the baseline, it underestimated
+                reorder demand for several popular products.
+                Its precision and recall also indicate room
+                for improvement in individual reorder prediction.
+            </p>
+
+            <p>
+                Future improvements could incorporate additional
+                product-specific features, temporal purchasing
+                patterns, promotional information, and inventory
+                availability data.
+            </p>
+
+            <p>
+                The reported improvements represent analytical
+                results on historical data rather than measured
+                operational savings from a live retail deployment.
+            </p>
+
+            <h4>Tools and Technologies</h4>
+
+            <p>
+                Python, Google Colab, Pandas, NumPy,
+                Matplotlib, Seaborn, Scikit-learn, XGBoost,
+                SQL, and MySQL.
             </p>
         </section>
 
         <section id="artifacts">
+
             <h2>Technical and Visual Artifacts</h2>
 
-            <article>
-                <h3>Entity Relationship Diagram</h3>
-                <p>Project database structure and relationships.</p>
-                <p>Coming soon.</p>
+            <p>
+                The following visualizations were developed
+                during my capstone project to communicate
+                analytical findings, evaluate machine learning
+                models, and support business recommendations.
+            </p>
+
+            <article class="artifact">
+                <h3>1. Historical Reorder Rate by Department</h3>
+
+                <img src="department-reorder-rate.png"
+                     alt="Historical reorder rates across grocery departments"
+                     loading="lazy">
+
+                <p>
+                    This visualization identifies departments
+                    with strong recurring purchasing behavior.
+                    Dairy and eggs recorded the highest
+                    historical reorder rate, highlighting
+                    the importance of product availability
+                    in frequently purchased categories.
+                </p>
+
+                <p><strong>Skills:</strong> Exploratory Data Analysis,
+                    Python, Data Visualization</p>
             </article>
 
-            <article>
-                <h3>Exploratory Data Analysis</h3>
-                <p>Visualization of grocery purchasing patterns.</p>
-                <p>Coming soon.</p>
+            <article class="artifact">
+                <h3>2. Historical Order Volume by Hour</h3>
+
+                <img src="hourly-order-volume.png"
+                     alt="Distribution of grocery orders by hour of the day"
+                     loading="lazy">
+
+                <p>
+                    This analysis identifies peak customer
+                    ordering periods, with the highest
+                    ordering activity occurring at 10 AM.
+                    These insights can support staffing
+                    and replenishment planning.
+                </p>
+
+                <p><strong>Skills:</strong> Temporal Analysis,
+                    Python, Demand Planning</p>
             </article>
 
-            <article>
-                <h3>Predictive Modeling</h3>
-                <p>Machine learning model development and evaluation.</p>
-                <p>Coming soon.</p>
+            <article class="artifact">
+                <h3>3. Machine Learning Model Comparison</h3>
+
+                <img src="model-comparison.png"
+                     alt="Performance comparison of Logistic Regression, Random Forest, and XGBoost"
+                     loading="lazy">
+
+                <p>
+                    This visualization compares the predictive
+                    performance of three classification models.
+                    XGBoost achieved the highest validation
+                    F1-score and was selected for final testing.
+                </p>
+
+                <p><strong>Skills:</strong> Machine Learning,
+                    Model Evaluation, Predictive Analytics</p>
             </article>
+
+            <article class="artifact">
+                <h3>4. XGBoost Feature Importance</h3>
+
+                <img src="feature-importance.png"
+                     alt="Relative importance of XGBoost predictive features"
+                     loading="lazy">
+
+                <p>
+                    Purchase frequency and recency collectively
+                    accounted for 81.02% of relative model
+                    feature importance, demonstrating their
+                    importance to reorder prediction.
+                </p>
+
+                <p><strong>Skills:</strong> Feature Engineering,
+                    Model Interpretability, XGBoost</p>
+            </article>
+
+            <article class="artifact">
+                <h3>5. Actual vs. Predicted Reorder Demand</h3>
+
+                <img src="actual-vs-predicted-demand.png"
+                     alt="Comparison of actual and predicted product reorder demand"
+                     loading="lazy">
+
+                <p>
+                    This visualization evaluates product-level
+                    demand estimation. The model reduced MAE
+                    by 41.13% and RMSE by 61.94% compared
+                    with the statistical baseline.
+                </p>
+
+                <p><strong>Skills:</strong> Demand Estimation,
+                    Statistical Evaluation, Supply Chain Analytics</p>
+            </article>
+
         </section>
 
         <section id="skills">
+
             <h2>Technical Skills</h2>
-            <ul>
+
+            <ul class="skills-list">
                 <li>Python</li>
                 <li>SQL and MySQL</li>
                 <li>Microsoft Excel</li>
@@ -136,13 +440,45 @@
                 <li>Statistical Analysis</li>
                 <li>Data Visualization</li>
                 <li>Business Intelligence</li>
+                <li>Predictive Analytics</li>
+                <li>Feature Engineering</li>
+                <li>Demand Planning</li>
+                <li>Supply Chain Analytics</li>
             </ul>
+
+        </section>
+
+        <section id="contact">
+
+            <h2>Professional Connections</h2>
+
+            <p>
+                I welcome opportunities to connect with
+                analytics professionals, recruiters, and
+                organizations interested in data-driven
+                decision-making.
+            </p>
+
+            <p>
+                <a href="https://github.com/Matt200-lab"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View My GitHub Profile
+                </a>
+            </p>
+
         </section>
 
     </main>
 
     <footer>
-        <p>&copy; 2026 Matthieu Kabemba | Analytics Portfolio</p>
+        <p>
+            &copy; 2026 Matthieu Kabemba | Analytics Portfolio
+        </p>
+        <p>
+            Master of Science in Business Analytics |
+            Franklin University
+        </p>
     </footer>
 
 </body>
